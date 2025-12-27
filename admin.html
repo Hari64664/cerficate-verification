@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+
+<h1>Admin Panel</h1>
+
+<input id="studentName" type="text" placeholder="Student Name"><br><br>
+<input id="courseName" type="text" placeholder="Course Name"><br><br>
+<input id="certId" type="text" placeholder="Certificate ID"><br><br>
+
+<button onclick="generateQR()">Generate Certificate</button>
+
+<br><br>
+<div id="qrcode"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
