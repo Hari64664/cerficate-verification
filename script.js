@@ -1,53 +1,54 @@
 
-function openAdmin() {
-    window.location.href = "admin.html";
+// ================= VERIFY CERTIFICATE =================
+async function verifyCertificate() {
+    const certId = document.getElementById("certId").value;
+    const result = document.getElementById("result");
+    const qrDiv = document.getElementById("qr");
+
+    try {
+        const response = await fetch("http://localhost:5000/verify", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ certId })
+        });
+
+        const data = await response.json();
+
+        if (data.status === "valid") {
+            result.innerHTML = "✅ Certificate is ORIGINAL";
+
+            qrDiv.innerHTML = "";
+            new QRCode(qrDiv, {
+                text: certId,
+                width: 150,
+                height: 150
+            });
+        } else {
+            result.innerHTML = "❌ Certificate is FAKE";
+            qrDiv.innerHTML = "";
+        }
+    } catch (error) {
+        result.innerHTML = "❌ Server error";
+    }
 }
 
-function openVerify() {
-    window.location.href = "verify.html";
-}
+// ================= GENERATE CERTIFICATE =================
+function generateCertificate() {
+    const certId = document.getElementById("certId").value;
+    const name = document.getElementById("name").value;
+    const course = document.getElementById("course").value;
+    const degree = document.getElementById("degree").value;
 
-function generateQR() {
-    let name = document.getElementById("studentName").value;
-    let course = document.getElementById("courseName").value;
-    let certId = document.getElementById("certId").value;
-
-    if (name === "" || course === "" || certId === "") {
+    if (!certId || !name || !course || !degree) {
         alert("Please fill all fields");
         return;
     }
-    generateHash(certId).then(hash => {
-    localStorage.setItem("certHash", hash); // Store the hash
-    document.getElementById("qrcode").innerHTML = "";
 
-    new QRCode(document.getElementById("qrcode"), {
-        text: "verify.html?certId=" + certId,
-        width: 150,
-        height: 150
-    });
-});
-}
-function verifyCertificate() {
-    let enteredId = document.getElementById("verifyCertId").value;
-
-    generateHash(enteredId).then(hash => {
-        let storedHash = localStorage.getItem("certHash");
-
-        if (hash === storedHash) {
-            document.getElementById("result").innerHTML = "✅ Certificate is GENUINE";
-            document.getElementById("result").style.color = "green";
-        } else {
-            document.getElementById("result").innerHTML = "❌ Certificate is FAKE";
-            document.getElementById("result").style.color = "red";
-        }
-    });
-}
-
-async function generateHash(certId) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(certId);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    return hashHex;
+    alert(
+        "Certificate Generated Successfully!\n\n" +
+        "ID: " + certId + "\n" +
+        "Name: " + name
+    );
 }

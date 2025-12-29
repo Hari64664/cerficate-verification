@@ -3,17 +3,27 @@
 <html>
 <head>
     <title>Verify Certificate</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
 </head>
+
 <body>
 
-<h1>Verify Certificate</h1>
+    <div class="box">
+        <h2>Verify Certificate</h2>
 
-<input id="verifyCertId" type="text" placeholder="Enter Certificate ID"><br><br>
-<button onclick="verifyCertificate()">Verify</button>
+        <input type="text" id="certId" placeholder="Enter Certificate ID">
+        <br><br>
 
-<p id="result"></p>
-<script src="script.js"></script>
+        <button onclick="verifyCertificate()">Verify Certificate</button>
 
+        <p id="result"></p>
+        <div id="qr"></div>
+    </div>
+
+    <!-- IMPORTANT -->
+    <script src="script.js"></script>
 </body>
 </html>

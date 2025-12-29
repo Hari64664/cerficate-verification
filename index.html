@@ -2,17 +2,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Certificate Verification</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Verify Certificate</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Blockchain Certificate Verification</h1>
+<div class="box">
+    <h1>Verify Certificate</h1>
 
-    <div class="box">
-        <button onclick="openAdmin()">Admin Panel</button><br><br>
-        <button onclick="openVerify()">Verify Certificate</button>
-    </div>
-     <script src="script.js"></script>
+    <input type="text" id="certId" placeholder="Enter Certificate ID">
+    <br><br>
+
+    <!-- VERY IMPORTANT onclick -->
+    <button onclick="verifyCertificate()">Verify Certificate</button>
+
+    <br><br>
+
+    <!-- Result will show here -->
+    <p id="result"></p>
+
+    <!-- QR Code will show here -->
+    <div id="qrcode"></div>
+</div>
+
+<!-- JS MUST BE AT BOTTOM -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

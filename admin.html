@@ -3,21 +3,30 @@
 <html>
 <head>
     <title>Admin Panel</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
 </head>
+
 <body>
 
-<h1>Admin Panel</h1>
+<div class="box">
+    <h1>Admin Panel</h1>
 
-<input id="studentName" type="text" placeholder="Student Name"><br><br>
-<input id="courseName" type="text" placeholder="Course Name"><br><br>
-<input id="certId" type="text" placeholder="Certificate ID"><br><br>
+    <input type="text" id="certId" placeholder="Certificate ID"><br><br>
+    <input type="text" id="name" placeholder="Name"><br><br>
+    <input type="text" id="course" placeholder="Course"><br><br>
+    <input type="text" id="degree" placeholder="Degree"><br><br>
 
-<button onclick="generateQR()">Generate Certificate</button>
+    <input type="file" id="certificate"><br><br>
 
-<br><br>
-<div id="qrcode"></div>
+    <button onclick="generateCertificate()">Generate Certificate</button>
+
+    <br><br>
+
+    <a href="index.html">
+        <button type="button">Go to Verify Certificate</button>
+    </a>
+</div>
 
 <script src="script.js"></script>
 </body>
