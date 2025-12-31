@@ -6,26 +6,37 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// TEMP CERTIFICATE DATA (FOR TESTING)
-const certificates = [
-    { certId: "CERT123" },
-    { certId: "CERT456" }
+// TEMP DATABASE (Array)
+let certificates = [
+  {
+    certId: "CERT123",
+    name: "Hari",
+    course: "Web Development",
+    degree: "BSc"
+  }
 ];
 
-// VERIFY API
+// ISSUE CERTIFICATE (ADMIN)
+app.post("/issue", (req, res) => {
+  const cert = req.body;
+  certificates.push(cert);
+  res.json({ message: "Certificate issued successfully" });
+});
+
+// VERIFY CERTIFICATE
 app.post("/verify", (req, res) => {
-    const { certId } = req.body;
+  const { certId } = req.body;
 
-    const found = certificates.find(c => c.certId === certId);
+  const found = certificates.find(c => c.certId === certId);
 
-    if (found) {
-        res.json({ status: "valid" });
-    } else {
-        res.json({ status: "invalid" });
-    }
+  if (found) {
+    res.json({ status: "valid", data: found });
+  } else {
+    res.json({ status: "invalid" });
+  }
 });
 
 // START SERVER
 app.listen(5000, () => {
-    console.log("Server started on port 5000");
+  console.log("✅ Server started on port 5000");
 });

@@ -2,30 +2,48 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin Panel</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+  <title>Admin Panel</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+    }
+    .box {
+      width: 350px;
+      margin: 100px auto;
+      background: #fff;
+      padding: 25px;
+      text-align: center;
+      border-radius: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: red;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
 </head>
-
 <body>
 
 <div class="box">
-    <h1>Admin Panel</h1>
+  <h2>Admin Panel</h2>
 
-    <input type="text" id="certId" placeholder="Certificate ID"><br><br>
-    <input type="text" id="name" placeholder="Name"><br><br>
-    <input type="text" id="course" placeholder="Course"><br><br>
-    <input type="text" id="degree" placeholder="Degree"><br><br>
+  <input id="certId" placeholder="Certificate ID">
+  <input id="studentName" placeholder="Student Name">
+  <input id="course" placeholder="Course">
+  <input id="degree" placeholder="Degree">
+  <input type="file" id="certificateFile">
 
-    <input type="file" id="certificate"><br><br>
-
-    <button onclick="generateCertificate()">Generate Certificate</button>
-
-    <br><br>
-
-    <a href="index.html">
-        <button type="button">Go to Verify Certificate</button>
-    </a>
+  <button onclick="generateCertificate()">Generate Certificate</button>
+  <button onclick="goToVerify()">Go to Verify</button>
 </div>
 
 <script src="script.js"></script>

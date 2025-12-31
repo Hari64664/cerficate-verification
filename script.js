@@ -1,54 +1,80 @@
 
-// ================= VERIFY CERTIFICATE =================
-async function verifyCertificate() {
-    const certId = document.getElementById("certId").value;
-    const result = document.getElementById("result");
-    const qrDiv = document.getElementById("qr");
-
-    try {
-        const response = await fetch("http://localhost:5000/verify", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ certId })
-        });
-
-        const data = await response.json();
-
-        if (data.status === "valid") {
-            result.innerHTML = "✅ Certificate is ORIGINAL";
-
-            qrDiv.innerHTML = "";
-            new QRCode(qrDiv, {
-                text: certId,
-                width: 150,
-                height: 150
-            });
-        } else {
-            result.innerHTML = "❌ Certificate is FAKE";
-            qrDiv.innerHTML = "";
-        }
-    } catch (error) {
-        result.innerHTML = "❌ Server error";
-    }
+/* ===============================
+   STORAGE FUNCTIONS
+================================ */
+function getCertificates() {
+  return JSON.parse(localStorage.getItem("certificates")) || {};
 }
 
-// ================= GENERATE CERTIFICATE =================
+function saveCertificates(data) {
+  localStorage.setItem("certificates", JSON.stringify(data));
+}
+
+/* ===============================
+   GENERATE CERTIFICATE (ADMIN)
+================================ */
 function generateCertificate() {
-    const certId = document.getElementById("certId").value;
-    const name = document.getElementById("name").value;
-    const course = document.getElementById("course").value;
-    const degree = document.getElementById("degree").value;
+  const certId = document.getElementById("certId").value.trim();
+  const studentName = document.getElementById("studentName").value.trim();
+  const course = document.getElementById("course").value.trim();
+  const degree = document.getElementById("degree").value.trim();
+  const fileInput = document.getElementById("certificateFile");
 
-    if (!certId || !name || !course || !degree) {
-        alert("Please fill all fields");
-        return;
-    }
+  if (!certId || !studentName || !course || !degree || fileInput.files.length === 0) {
+    alert("❌ Fill all fields and upload file");
+    return;
+  }
 
-    alert(
-        "Certificate Generated Successfully!\n\n" +
-        "ID: " + certId + "\n" +
-        "Name: " + name
-    );
+  const certificates = getCertificates();
+
+  certificates[certId] = {
+    studentName,
+    course,
+    degree,
+    fileName: fileInput.files[0].name
+  };
+
+  saveCertificates(certificates);
+
+  alert("✅ Certificate Generated Successfully");
+}
+
+/* ===============================
+   GO TO VERIFY PAGE
+================================ */
+function goToVerify() {
+  window.location.href = "verify.html";
+}
+
+/* ===============================
+   VERIFY CERTIFICATE
+================================ */
+function verifyCertificate() {
+  const certId = document.getElementById("verifyCertId").value.trim();
+  const result = document.getElementById("result");
+  const qr = document.getElementById("qrcode");
+
+  result.innerHTML = "";
+  qr.innerHTML = "";
+
+  if (!certId) {
+    alert("Enter Certificate ID");
+    return;
+  }
+
+  const certificates = getCertificates();
+
+  if (certificates[certId]) {
+    result.innerHTML = "✅ Certificate is ORIGINAL";
+    result.style.color = "green";
+
+    new QRCode(qr, {
+      text: certId,
+      width: 150,
+      height: 150
+    });
+  } else {
+    result.innerHTML = "❌ Certificate is FAKE";
+    result.style.color = "red";
+  }
 }

@@ -1,32 +1,42 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Verify Certificate</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Access Portal</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto&family=Playfair+Display&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="box">
-    <h1>Verify Certificate</h1>
+  <div class="container">
 
-    <input type="text" id="certId" placeholder="Enter Certificate ID">
-    <br><br>
+    <!-- Admin Panel -->
+    <div class="panel admin">
+      <h2>Admin Panel</h2>
+      <p>Issue certificates and generate QR codes</p>
+      <button onclick="location.href='admin.html'">Enter Admin</button>
+    </div>
 
-    <!-- VERY IMPORTANT onclick -->
-    <button onclick="verifyCertificate()">Verify Certificate</button>
+    <!-- Verifier Panel -->
+    <div class="panel verifier">
+      <h2>Verifier</h2>
+      <p>Verify certificate using ID or QR Code</p>
+      <button onclick="location.href='verify.html'">Verify</button>
+    </div>
 
-    <br><br>
+    <!-- Student Panel -->
+    <div class="panel student">
+      <h2>Student</h2>
+      <p>View certificate and download QR code</p>
+      <button onclick="location.href='verify.html'">Student</button>
+    </div>
 
-    <!-- Result will show here -->
-    <p id="result"></p>
+  </div>
 
-    <!-- QR Code will show here -->
-    <div id="qrcode"></div>
-</div>
-
-<!-- JS MUST BE AT BOTTOM -->
- <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="script.js"></script>
 </body>
 </html>

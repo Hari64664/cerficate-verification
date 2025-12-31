@@ -1,34 +1,91 @@
 
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
 body {
-    font-family: Arial;
-    text-align: center;
-    background-color: #f2f2f2;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2f2f2;
+  font-family: 'Poppins', sans-serif;
 }
 
-.box {
-    background: white;
-    width: 300px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 10px;
+/* ===== CONTAINER ===== */
+.container {
+  display: flex;
+  gap: 30px;
 }
 
-/* No button visibility hidden here */
-.box {
-    background: white;
-    width: 300px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 10px;
+/* ===== COMMON PANEL STYLE ===== */
+.panel {
+  background: #ffffff;
+  width: 300px;
+  padding: 30px 25px;
+  text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
 }
 
-/* No button visibility hidden here */
-button {
-    background: red;
-    color: white;
+.panel:hover {
+  transform: translateY(-6px);
 }
-a {
-    text-decoration: none;
-    color: white;
-    background: blue;
+
+/* ===== PANEL TITLES ===== */
+.panel h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid red;
+}
+
+/* ===== PANEL TEXT ===== */
+.panel p {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 22px;
+}
+
+/* ===== BUTTON ===== */
+.panel button {
+  background: red;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.panel button:hover {
+  background: darkred;
+}
+
+/* ===== UNIQUE PANEL BORDERS ===== */
+.admin {
+  border-top: 6px solid red;
+}
+
+.verifier {
+  border-top: 6px solid #007bff;
+}
+
+.student {
+  border-top: 6px solid #28a745;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
 }

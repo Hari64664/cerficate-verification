@@ -2,28 +2,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Verify Certificate</title>
-    <link rel="stylesheet" href="style.css">
-
-    <!-- QR Code Library -->
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <title>Verify Certificate</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+    }
+    .box {
+      width: 350px;
+      margin: 100px auto;
+      background: #fff;
+      padding: 25px;
+      text-align: center;
+      border-radius: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: red;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
 </head>
-
 <body>
 
-    <div class="box">
-        <h2>Verify Certificate</h2>
+<div class="box">
+  <h2>Verify Certificate</h2>
 
-        <input type="text" id="certId" placeholder="Enter Certificate ID">
-        <br><br>
+  <input id="verifyCertId" placeholder="Enter Certificate ID">
+  <button onclick="verifyCertificate()">Verify</button>
 
-        <button onclick="verifyCertificate()">Verify Certificate</button>
+  <div id="result"></div>
+  <div id="qrcode"></div>
+</div>
 
-        <p id="result"></p>
-        <div id="qr"></div>
-    </div>
-
-    <!-- IMPORTANT -->
-    <script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
