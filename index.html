@@ -1,42 +1,69 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Access Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Portal | Premium Verification</title>
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto&family=Playfair+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- External CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="container">
+  <div class="main-content">
+    <header class="portal-header">
+      <h1>Access Portal</h1>
+      <p>Secure Certificate Issuance & Verification System</p>
+    </header>
 
-    <!-- Admin Panel -->
-    <div class="panel admin">
-      <h2>Admin Panel</h2>
-      <p>Issue certificates and generate QR codes</p>
-      <button onclick="location.href='admin.html'">Enter Admin</button>
+    <div class="container">
+      <!-- Admin Panel -->
+      <div class="panel">
+        <div class="panel-icon">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <h2>Admin Panel</h2>
+        <p>Issue secure digital certificates and generate trackable QR codes for recipients.</p>
+        <a href="admin.html" class="btn btn-primary">
+          Enter Admin <i data-lucide="chevron-right"></i>
+        </a>
+      </div>
+
+      <!-- Verifier Panel -->
+      <div class="panel">
+        <div class="panel-icon">
+          <i data-lucide="scan-line"></i>
+        </div>
+        <h2>Verifier</h2>
+        <p>Instantly verify the authenticity of certificates using unique IDs or QR scans.</p>
+        <a href="verify.html" class="btn btn-secondary">
+          Verify Now <i data-lucide="check-circle"></i>
+        </a>
+      </div>
+
+      <!-- Student Panel -->
+      <div class="panel">
+        <div class="panel-icon">
+          <i data-lucide="graduation-cap"></i>
+        </div>
+        <h2>Student</h2>
+        <p>Access your personal credentials, view certificates, and download your QR code.</p>
+        <a href="verify.html" class="btn btn-primary">
+          Student Portal <i data-lucide="user"></i>
+        </a>
+      </div>
     </div>
-
-    <!-- Verifier Panel -->
-    <div class="panel verifier">
-      <h2>Verifier</h2>
-      <p>Verify certificate using ID or QR Code</p>
-      <button onclick="location.href='verify.html'">Verify</button>
-    </div>
-
-    <!-- Student Panel -->
-    <div class="panel student">
-      <h2>Student</h2>
-      <p>View certificate and download QR code</p>
-      <button onclick="location.href='verify.html'">Student</button>
-    </div>
-
   </div>
 
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+  </script>
 </body>
 </html>

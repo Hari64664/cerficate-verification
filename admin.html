@@ -1,51 +1,44 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Admin Panel</title>
-  <style>
-    body {
-      font-family: Arial;
-      background: #f2f2f2;
-    }
-    .box {
-      width: 350px;
-      margin: 100px auto;
-      background: #fff;
-      padding: 25px;
-      text-align: center;
-      border-radius: 10px;
-    }
-    input {
-      width: 100%;
-      padding: 8px;
-      margin-bottom: 10px;
-    }
-    button {
-      background: red;
-      color: white;
-      border: none;
-      padding: 10px;
-      margin: 5px;
-      cursor: pointer;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Certificate System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="box">
-  <h2>Admin Panel</h2>
+  <div class="box">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+        <i data-lucide="shield" style="color: var(--accent-purple)"></i>
+        <span style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Admin Control</span>
+    </div>
+    <h2>Issue Certificate</h2>
 
-  <input id="certId" placeholder="Certificate ID">
-  <input id="studentName" placeholder="Student Name">
-  <input id="course" placeholder="Course">
-  <input id="degree" placeholder="Degree">
-  <input type="file" id="certificateFile">
+    <div class="input-group">
+      <input id="certId" placeholder="Certificate ID (e.g., CERT-001)">
+      <input id="studentName" placeholder="Recipient Full Name">
+      <input id="course" placeholder="Course Name">
+      <input id="degree" placeholder="Degree Type">
+      <label style="display: block; text-align: left; margin: 10px 0 5px 5px; color: var(--text-secondary); font-size: 0.8rem;">Upload Certificate File</label>
+      <input type="file" id="certificateFile">
+    </div>
 
-  <button onclick="generateCertificate()">Generate Certificate</button>
-  <button onclick="goToVerify()">Go to Verify</button>
-</div>
+    <button class="btn btn-primary" onclick="generateCertificate()" style="margin-top: 10px;">
+      Generate Certificate <i data-lucide="plus-circle"></i>
+    </button>
+    <button class="btn" onclick="goToVerify()" style="margin-top: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);">
+      Switch to Verifier <i data-lucide="repeat"></i>
+    </button>
+    
+    <a href="index.html" style="display: inline-block; margin-top: 20px; color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">
+        <i data-lucide="arrow-left" style="width: 14px; vertical-align: middle;"></i> Back to Portal
+    </a>
+  </div>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
+  <script>lucide.createIcons();</script>
 </body>
 </html>

@@ -65,16 +65,19 @@ function verifyCertificate() {
   const certificates = getCertificates();
 
   if (certificates[certId]) {
-    result.innerHTML = "✅ Certificate is ORIGINAL";
-    result.style.color = "green";
+    result.innerHTML = "✅ Certificate Verified: ORIGINAL";
+    result.style.color = "#10b981"; // Emerald green for dark theme
 
     new QRCode(qr, {
-      text: certId,
+      text: window.location.origin + "/verify.html?id=" + certId,
       width: 150,
-      height: 150
+      height: 150,
+      colorDark : "#000000",
+      colorLight : "#ffffff",
+      correctLevel : QRCode.CorrectLevel.H
     });
   } else {
-    result.innerHTML = "❌ Certificate is FAKE";
-    result.style.color = "red";
+    result.innerHTML = "❌ Verification Failed: FAKE/INVALID";
+    result.style.color = "#ef4444"; // Modern red
   }
 }
