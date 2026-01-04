@@ -1,10 +1,12 @@
-
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+app.use(express.static(path.join(__dirname)));
 
 // TEMP DATABASE (Array)
 let certificates = [
@@ -37,6 +39,6 @@ app.post("/verify", (req, res) => {
 });
 
 // START SERVER
-app.listen(5000, () => {
-  console.log("✅ Server started on port 5000");
+app.listen(5000, "0.0.0.0", () => {
+  console.log("Server started on http://0.0.0.0:5000");
 });
