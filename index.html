@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Certificate Portal | Premium Verification</title>
+  <title>Nexus | Digital Trust Network</title>
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -16,54 +16,124 @@
 </head>
 <body>
 
-  <div class="main-content">
-    <header class="portal-header">
-      <h1>Access Portal</h1>
-      <p>Secure Certificate Issuance & Verification System</p>
-    </header>
+  <div class="bg-canvas"></div>
+  <canvas id="particleCanvas" class="particles"></canvas>
 
-    <div class="container">
-      <!-- Admin Panel -->
-      <div class="panel">
-        <div class="panel-icon">
-          <i data-lucide="shield-check"></i>
-        </div>
-        <h2>Admin Panel</h2>
-        <p>Issue secure digital certificates and generate trackable QR codes for recipients.</p>
-        <a href="admin.html" class="btn btn-primary">
-          Enter Admin <i data-lucide="chevron-right"></i>
-        </a>
-      </div>
+  <section class="hero">
+    <p>Secure Protocol v2.0</p>
+    <h1>Access Portal</h1>
+    <p>Next-Gen Certificate Issuance & Verification</p>
+  </section>
 
-      <!-- Verifier Panel -->
-      <div class="panel">
-        <div class="panel-icon">
-          <i data-lucide="scan-line"></i>
-        </div>
-        <h2>Verifier</h2>
-        <p>Instantly verify the authenticity of certificates using unique IDs or QR scans.</p>
-        <a href="verify.html" class="btn btn-secondary">
-          Verify Now <i data-lucide="check-circle"></i>
-        </a>
+  <main class="portal-grid">
+    <!-- Admin Module -->
+    <div class="module module-admin" onclick="location.href='admin.html'">
+      <div class="module-icon-container">
+        <i data-lucide="shield-alert" size="32"></i>
       </div>
-
-      <!-- Student Panel -->
-      <div class="panel">
-        <div class="panel-icon">
-          <i data-lucide="graduation-cap"></i>
-        </div>
-        <h2>Student</h2>
-        <p>Access your personal credentials, view certificates, and download your QR code.</p>
-        <a href="verify.html" class="btn btn-primary">
-          Student Portal <i data-lucide="user"></i>
-        </a>
-      </div>
+      <h2>Authority</h2>
+      <p>Initialize secure certificate nodes, deploy metadata, and cryptographically sign student credentials.</p>
+      <a href="admin.html" class="btn-pills">
+        Command Center <i data-lucide="zap"></i>
+      </a>
     </div>
-  </div>
 
+    <!-- Verifier Module -->
+    <div class="module module-verifier" onclick="location.href='verify.html'">
+      <div class="module-icon-container">
+        <i data-lucide="fingerprint" size="32"></i>
+      </div>
+      <h2>Oracle</h2>
+      <p>Execute real-time verification audits against our distributed trust layer to confirm validity.</p>
+      <a href="verify.html" class="btn-pills">
+        Validate Node <i data-lucide="activity"></i>
+      </a>
+    </div>
+
+    <!-- Student Module -->
+    <div class="module module-student" onclick="location.href='verify.html'">
+      <div class="module-icon-container">
+        <i data-lucide="orbit" size="32"></i>
+      </div>
+      <h2>Identity</h2>
+      <p>Synchronize your academic achievements, view encrypted data, and export your digital identity signature.</p>
+      <a href="verify.html" class="btn-pills">
+        Access Vault <i data-lucide="lock"></i>
+      </a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
   <script>
     // Initialize icons
     lucide.createIcons();
+    
+    // Simple particle background
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.5;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+      }
+      draw() {
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Module Hover Tilt Effect
+    document.querySelectorAll('.module').forEach(m => {
+      m.addEventListener('mousemove', e => {
+        const rect = m.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const tiltX = (y - centerY) / 20;
+        const tiltY = (centerX - x) / 20;
+        m.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(${m.classList.contains('module-admin') ? '40px' : m.classList.contains('module-student') ? '80px' : '0px'})`;
+      });
+      m.addEventListener('mouseleave', () => {
+        m.style.transform = '';
+      });
+    });
   </script>
 </body>
 </html>
